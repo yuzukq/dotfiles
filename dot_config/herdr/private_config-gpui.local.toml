@@ -1,0 +1,21 @@
+# Herdr UI の上書き設定
+# 未設定のキーは config-gpui.toml を継承し、テーブルはキー単位でマージされる。
+
+# 選べる他のレイアウトは config-gpui.toml に一覧がある
+layout = "comfortable-rounded"
+theme = "Material Design Colors"
+
+[terminal]
+family = "Maple Mono NF"
+fallback = ["Noto Sans JP"]
+size = 16
+line_height = 1.4
+weight = "bold"
+padding_x = 14
+padding_y = 14
+
+[keybindings]
+previous_tab = "cmd-["
+next_tab = "cmd-]"
+previous_workspace = ["cmd-shift-[", "cmd-{"]
+next_workspace = ["cmd-shift-]", "cmd-}"]
