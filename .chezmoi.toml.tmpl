@@ -1,0 +1,17 @@
+{{- /* chezmoi init で質問し、答えはこのマシンの ~/.config/chezmoi/chezmoi.toml にだけ保存する（リポジトリには入らない） */ -}}
+{{- $profile := promptChoiceOnce . "profile" "このマシンの用途" (list "personal" "work") -}}
+{{- $gitName := promptStringOnce . "git_name" "git の user.name" -}}
+{{- $gitEmail := promptStringOnce . "git_email" "git の user.email（このマシンの標準）" -}}
+{{- $personalEmail := "" -}}
+{{- if eq $profile "work" -}}
+{{-   $personalEmail = promptStringOnce . "personal_git_email" "個人リポジトリ（dotfiles など）で使うメール" -}}
+{{- end -}}
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[data]
+  profile = {{ $profile | quote }}
+  git_name = {{ $gitName | quote }}
+  git_email = {{ $gitEmail | quote }}
+{{- if $personalEmail }}
+  personal_git_email = {{ $personalEmail | quote }}
+{{- end }}

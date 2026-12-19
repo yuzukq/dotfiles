@@ -3,8 +3,22 @@ if status is-interactive
 end
 
 {{ if eq .chezmoi.os "darwin" -}}
-fish_add_path /opt/homebrew/bin
-fish_add_path ~/.bun/bin
-set -gx CHROME_PATH "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
-fnm env --use-on-cd | source
+# Homebrew（Apple Silicon は /opt/homebrew、Intel は /usr/local）
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew
+    if test -x $brew_bin
+        $brew_bin shellenv fish | source
+        break
+    end
+end
 {{ end -}}
+
+fish_add_path ~/.bun/bin
+type -q fnm; and fnm env --use-on-cd --shell fish | source
+{{- if eq .profile "personal" }}
+
+set -gx CHROME_PATH "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+{{- end }}
+
+# マシン固有の設定（chezmoi 管理外）
+# OrbStack / Docker Desktop / rustup などがインストール時に追記する行や、会社のプロキシ設定はこちらに書く
+test -f ~/.config/fish/config.local.fish; and source ~/.config/fish/config.local.fish

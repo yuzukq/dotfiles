@@ -20,3 +20,12 @@ raycast
 arch
 windows
 .config/fish/fish_variables
+
+# マシン固有の設定。chezmoi では管理しない（誤って chezmoi add しないよう明示）
+.config/fish/config.local.fish
+.gitconfig.local
+
+# work プロファイル以外では個人用 git 設定は不要
+{{ if not (and (eq .profile "work") (hasKey . "personal_git_email")) -}}
+.config/git/personal.gitconfig
+{{ end -}}

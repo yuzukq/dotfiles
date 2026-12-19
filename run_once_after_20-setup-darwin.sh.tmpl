@@ -1,0 +1,33 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# 新しいマシンで 1 回だけ行う初期設定（パッケージのインストール後に実行）
+# 会社の MDM などで失敗しても、他の手順は続ける
+set -uo pipefail
+
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$brew_bin" ]; then
+    eval "$("$brew_bin" shellenv)"
+    break
+  fi
+done
+
+# Node.js
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env)"
+  fnm install --lts && fnm use lts-latest || echo "fnm での Node.js のインストールに失敗しました" >&2
+fi
+
+# Claude Code（ネイティブインストーラー）
+if ! command -v claude >/dev/null 2>&1; then
+  curl -fsSL https://claude.ai/install.sh | bash || echo "Claude Code のインストールに失敗しました" >&2
+fi
+
+# デフォルトシェルを fish に変更（sudo が必要）
+fish_bin="$(brew --prefix)/bin/fish"
+if [ -x "$fish_bin" ] && [ "$SHELL" != "$fish_bin" ]; then
+  if ! grep -qx "$fish_bin" /etc/shells; then
+    echo "$fish_bin" | sudo tee -a /etc/shells >/dev/null || echo "/etc/shells に fish を追加できませんでした" >&2
+  fi
+  chsh -s "$fish_bin" || echo "chsh に失敗しました。手動で chsh -s $fish_bin を実行してください" >&2
+fi
+{{ end -}}

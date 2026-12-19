@@ -29,25 +29,37 @@ brew install chezmoi
 git clone https://github.com/yuzukq/dotfiles ~/dotfiles
 ```
 
-### 4. chezmoi の設定ファイルを作成
-git の名前・メールアドレスを設定する（リポジトリには含まれないためここで指定する）。
+### 4. chezmoi を初期化
 ```bash
-mkdir -p ~/.config/chezmoi
-cat > ~/.config/chezmoi/chezmoi.toml << 'EOF'
-sourceDir = "~/dotfiles"
-
-[data]
-  git_name = "YOUR_NAME"
-  git_email = "YOUR_EMAIL"
-EOF
+chezmoi init --source ~/dotfiles
 ```
+
+次の項目を質問される。答えはこのマシンの `~/.config/chezmoi/chezmoi.toml` にだけ保存され、リポジトリには入らない。
+
+| 質問 | 内容 |
+|---|---|
+| このマシンの用途 | `personal` / `work`。入れるパッケージと一部の設定が変わる |
+| git の user.name / user.email | このマシンでの標準の名前とメール |
+| 個人リポジトリで使うメール | `work` のときだけ。dotfiles へのコミットは自動でこのメールになる |
 
 ### 5. dotfiles を適用
 ```bash
 chezmoi apply
 ```
 
-ツール類（fish, fzf, bat, ripgrep, ghostty, zellij, karabiner-elements など）が自動でインストールされる。
+- `.chezmoidata/packages.yaml` のパッケージが `brew bundle --no-upgrade` で入る（入っていないものだけ。アップデートはしない）
+- パッケージ一覧を変えたときだけ、次の apply でインストール用のスクリプトがもう一度動く
+- 初回だけ Node.js（fnm の LTS）、Claude Code（ネイティブ版）、デフォルトシェルの fish への変更を行う
+- Docker（OrbStack / Docker Desktop）と npm のグローバルパッケージは管理しない。マシンごとに入れる
+
+### マシン固有の設定（chezmoi 管理外）
+
+| ファイル | 置くもの |
+|---|---|
+| `~/.config/fish/config.local.fish` | OrbStack・Docker・rustup などがインストール時に追記する行、会社のプロキシ |
+| `~/.gitconfig.local` | 署名鍵、社内ホストへの url 書き換え、個人リポジトリ用の `includeIf` など |
+
+このリポジトリは公開しているため、会社のメールアドレスやホスト名はこれらのファイルか chezmoi の質問の答えにだけ書く。
 
 ### 6. Raycast の設定を復元
 1. Raycast を起動

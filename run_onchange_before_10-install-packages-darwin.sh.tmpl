@@ -1,0 +1,39 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# .chezmoidata/packages.yaml の内容が変わったときだけ実行される（中身のハッシュで判定）
+# 入っていないものを入れるだけで、入っているもののアップデートはしない
+set -euo pipefail
+
+for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  if [ -x "$brew_bin" ]; then
+    eval "$("$brew_bin" shellenv)"
+    break
+  fi
+done
+if ! command -v brew >/dev/null 2>&1; then
+  echo "Homebrew が見つかりません。README の手順 1 で先にインストールしてください" >&2
+  exit 1
+fi
+
+export HOMEBREW_NO_AUTO_UPDATE=1
+
+{{- $groups := list .packages.darwin.common (get .packages.darwin .profile) }}
+
+brew bundle --no-upgrade --file=- <<'BREWFILE'
+{{ range $groups -}}
+{{ range .taps -}}
+tap {{ . | quote }}
+{{ end -}}
+{{ end -}}
+{{ range $groups -}}
+{{ range .brews -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ end -}}
+{{ range $groups -}}
+{{ range .casks -}}
+cask {{ . | quote }}
+{{ end -}}
+{{ end -}}
+BREWFILE
+{{ end -}}

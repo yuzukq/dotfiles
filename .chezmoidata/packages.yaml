@@ -1,0 +1,59 @@
+# Homebrew で入れるパッケージ。profile は ~/.config/chezmoi/chezmoi.toml の data.profile（chezmoi init で選ぶ）
+# ここを変えると run_onchange_before_10-install-packages-darwin.sh が次の apply で 1 回だけ動く
+# Docker（OrbStack / Docker Desktop）は環境ごとに選ぶため、ここでは管理しない
+packages:
+  darwin:
+    common:
+      taps:
+        - kamillobinski/thock
+        - penso/tap
+      brews:
+        - bat
+        - chezmoi
+        - fastfetch
+        - fd
+        - fish
+        - fnm
+        - fzf
+        - gh
+        - herdr
+        - hunk
+        - lazygit
+        - ripgrep
+        - zellij
+      casks:
+        - alt-tab
+        - font-maple-mono
+        - font-noto-sans-jp
+        - ghostty
+        - herdr-gpui
+        - karabiner-elements
+        - notion
+        - raycast
+        - scroll-reverser
+        - slack
+        - thock
+        - zed
+    personal:
+      taps:
+        - qmk/qmk
+      brews:
+        - arduino-cli
+        - cloudflared
+        - cocoapods
+        - ffmpeg
+        - qmk/qmk/qmk
+        - sox
+        - spicetify-cli
+      casks:
+        - blackhole-2ch
+        - discord
+        - flutter
+        - gimp
+        - ollama-app
+        - qmk-toolbox
+        - spotify
+    work:
+      taps: []
+      brews: []
+      casks: []

@@ -1,6 +1,6 @@
 [user]
-	name = {{ .git_name | default "Your Name" }}
-	email = {{ .git_email | default "your@email.com" }}
+	name = {{ .git_name }}
+	email = {{ .git_email }}
 
 [alias]
 	co = checkout
@@ -18,3 +18,13 @@
 	p = push
 	f = fetch
 	sw = switch
+{{- if and (eq .profile "work") (hasKey . "personal_git_email") }}
+
+# 公開している dotfiles に会社のメールでコミットしないよう、個人のメールに切り替える
+[includeIf "gitdir:{{ .chezmoi.sourceDir }}/"]
+	path = ~/.config/git/personal.gitconfig
+{{- end }}
+
+# マシン固有の設定（chezmoi 管理外）: 署名鍵、社内ホストへの url 書き換え、プロキシ、個人リポジトリ用の includeIf など
+[include]
+	path = ~/.gitconfig.local
