@@ -34,12 +34,12 @@ git clone https://github.com/yuzukq/dotfiles ~/dotfiles
 chezmoi init --source ~/dotfiles
 ```
 
-次の項目を質問される。答えはこのマシンの `~/.config/chezmoi/chezmoi.toml` にだけ保存され、リポジトリには入らない。
+プロファイルを選択する．
 
 | 質問 | 内容 |
 |---|---|
-| このマシンの用途 | `personal` / `work`。入れるパッケージと一部の設定が変わる |
-| git の user.name / user.email | このマシンでの標準の名前とメール |
+| このマシンの用途 | `personal` / `work` |
+| git の user.name / user.email | このマシンでの標準の名前とメールを設定する |
 | 個人リポジトリで使うメール | `work` のときだけ。dotfiles へのコミットは自動でこのメールになる |
 
 ### 5. dotfiles を適用
