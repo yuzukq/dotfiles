@@ -1,0 +1,2 @@
+{{- /* brew で入れた hunk に同梱の skill を参照する。hunk を更新すると skill も追従する */ -}}
+{{ if eq .chezmoi.arch "arm64" }}/opt/homebrew{{ else }}/usr/local{{ end }}/opt/hunk/libexec/skills/hunk-review
