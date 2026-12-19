@@ -66,7 +66,15 @@ chezmoi apply
 2. Settings → Import から `dotfiles/raycast/` 内の `.rayconfig` ファイルを選択
 3. パスワードを入力（パスワードマネージャーで管理）
 
-### 7. システム設定
+### 7. hunk のブラウザ画面の見た目
+配色（miku-booth テーマ）は `~/.config/hunk/config.toml` として chezmoi で入る。フォントは hunk に設定がないため、ブラウザ側で上書きする。
+
+1. Brave に拡張機能 **Stylus** を入れる
+2. `hunk diff --web` などでレビュー画面を開き、Stylus のポップアップで `127.0.0.1` の部分を押してサイト単位のスタイルを新規作成
+3. `dotfiles/stylus/hunk-web.css` の中身を貼り付けて保存
+4. 同じ画面で Brave Shields をオフにする（指紋採取対策で、自分で入れたフォントの Maple Mono・Noto Sans JP がページから使えなくなるため。対象は `127.0.0.1` だけ）
+
+### 8. システム設定
 
 **Karabiner-Elements**
 - アクセシビリティの許可を付与
