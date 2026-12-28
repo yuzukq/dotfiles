@@ -1,0 +1,24 @@
+# Miku Booth — Rekordbox風ダーク × 初音ミク配色
+# teal #39C5BB / pink #E12885 / waveform blue #3FA9F5 / cue amber #F2A93B
+background = #0b0e11
+foreground = #d7e3e8
+cursor-color = #39c5bb
+cursor-text = #0b0e11
+selection-background = #1d4a47
+selection-foreground = #eafffd
+palette = 0=#161a1f
+palette = 1=#ff4f7b
+palette = 2=#39c5bb
+palette = 3=#f2a93b
+palette = 4=#3fa9f5
+palette = 5=#e12885
+palette = 6=#86cecb
+palette = 7=#bec8d1
+palette = 8=#4a535b
+palette = 9=#ff7a9c
+palette = 10=#5fe3d6
+palette = 11=#ffc966
+palette = 12=#6cc4ff
+palette = 13=#ff66b2
+palette = 14=#b5f0ec
+palette = 15=#f2f7f9

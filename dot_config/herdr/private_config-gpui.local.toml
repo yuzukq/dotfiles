@@ -3,7 +3,11 @@
 
 # 選べる他のレイアウトは config-gpui.toml に一覧がある
 layout = "comfortable-rounded"
-theme = "Material Design Colors"
+theme = "~/.config/herdr/miku-booth/theme"
+tab_layout = "pills"
+status_icons = "wave"
+edge_rail = true
+worktrees = { tint = "#e12885", apply_to = ["sidebar", "terminal"] }
 
 [terminal]
 family = "Maple Mono NF"
@@ -19,3 +23,6 @@ previous_tab = "cmd-["
 next_tab = "cmd-]"
 previous_workspace = ["cmd-shift-[", "cmd-{"]
 next_workspace = ["cmd-shift-]", "cmd-}"]
+
+[sidebar]
+select = "group"

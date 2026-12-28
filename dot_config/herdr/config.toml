@@ -55,6 +55,11 @@ agent_panel_sort = "spaces"
 # 今後 codex 等マルチエージェント運用に切り替えたら herdr 側 (done_path/request_path) に一本化する。
 enabled = false
 
+[ui.sidebar]
+
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace", "tab"], ["agent"], ["state_text"]]
+
 [experimental]
 # prefix (Ctrl+b) 入力時、日本語IMEが有効でもコマンドが通るように一時的にASCIIキーボードへ切り替える
 switch_ascii_input_source_in_prefix = true
