@@ -57,6 +57,7 @@ chezmoi apply
 | ファイル | 置くもの |
 |---|---|
 | `~/.config/fish/config.local.fish` | OrbStack・Docker・rustup などがインストール時に追記する行、会社のプロキシ |
+| `~/.config/ghostty/config.local` | 背景画像のパス（`background-image = ...`） |
 | `~/.gitconfig.local` | 署名鍵、社内ホストへの url 書き換え、個人リポジトリ用の `includeIf` など |
 
 このリポジトリは公開しているため、会社のメールアドレスやホスト名はこれらのファイルか chezmoi の質問の答えにだけ書く。
